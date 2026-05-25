@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warkop POS Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>☕ Warkop Kita POS</h1>
+
+    <div class="header-controls">
+        <span id="clock"></span>
+
+        <button class="btn-report" onclick="bukaModalLaporan()">
+            📊 Laporan Harian
+        </button>
+    </div>
+</header>
+
+<!-- NAV MEJA -->
+<div class="table-nav" id="table-nav"></div>
+
+<!-- CONTAINER -->
+<div class="container">
+
+    <!-- MENU -->
+    <div class="menu-section">
+
+        <input 
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="🔍 Cari menu..."
+            oninput="filterMenu()"
+        >
+
+        <div class="category-filters" id="category-filters"></div>
+
+        <div class="menu-list" id="menu-list"></div>
+
+    </div>
+
+    <!-- CART -->
+    <div class="cart-section">
+
+        <div class="cart-header" id="cart-header">
+            Pesanan : -
+        </div>
+
+        <div class="cart-items" id="cart-items"></div>
+
+        <div class="total-row">
+            <span>Total</span>
+            <span id="total-price">Rp 0</span>
+        </div>
+
+        <button 
+            class="btn-checkout"
+            id="btn-checkout"
+            onclick="bukaModalBayar()"
+            disabled
+        >
+            Bayar Pesanan
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MODAL BAYAR -->
+<div class="modal" id="modalBayar">
+
+    <div class="modal-content">
+
+        <div class="modal-title">
+            💰 Pembayaran
+        </div>
+
+        <div class="pay-row">
+            <span>Total :</span>
+            <span id="modal-tagihan">Rp 0</span>
+        </div>
+
+        <label>Uang Diterima</label>
+
+        <input
+            type="number"
+            id="inputUang"
+            class="form-input"
+            oninput="hitungKembalian()"
+        >
+
+        <div class="calc-kembalian" id="teks-kembalian">
+            Kembalian : Rp 0
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="btn-cancel" onclick="tutupModalBayar()">
+                Batal
+            </button>
+
+            <button
+                class="btn-confirm"
+                id="btn-konfirmasi"
+                onclick="prosesPembayaran()"
+                disabled
+            >
+                Cetak Struk
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL LAPORAN -->
+<div class="modal" id="modalLaporan">
+
+    <div class="modal-content laporan-content">
+
+        <div class="modal-title">
+            📊 Laporan Harian
+        </div>
+
+        <div class="laporan-total">
+            <div>Total Omset</div>
+            <h2 id="laporan-omset">Rp 0</h2>
+        </div>
+
+        <div class="laporan-list" id="laporan-list"></div>
+
+        <div class="modal-actions">
+
+            <button class="btn-cancel" onclick="tutupModalLaporan()">
+                Tutup
+            </button>
+
+            <button class="btn-danger" onclick="resetLaporan()">
+                Reset Laporan
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
